@@ -20,6 +20,5 @@ terraform {
 provider "azurerm" {
   features {}
   subscription_id="63005981-e3cf-42a9-b016-6a3f5842abab"
-  resource_providers_to_register = ["Microsoft.OperationalInsights"]
-  resource_providers_to_register = ["Microsoft.KeyVault"]
+  resource_providers_to_register = ["Microsoft.OperationalInsights","Microsoft.KeyVault"]
 }
