@@ -12,8 +12,16 @@ resource "azurerm_log_analytics_workspace" "main" {
 }
 
 data "azurerm_client_config" "current" {}
+
+resource "random_string" "random" {
+  length  = 8
+  upper   = false
+  special = false
+  }
+
+
 resource "azurerm_key_vault" "main" {
-  name                        = "kv-${var.application_name}-${var.environment_name}"
+  name                        = "kv-${var.application_name}-${var.environment_name}-${random_string.random.result}"
   location                    = var.primary_location
   resource_group_name         = azurerm_resource_group.main.name
   rbac_authorization_enabled  = false
