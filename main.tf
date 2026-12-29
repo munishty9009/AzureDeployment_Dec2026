@@ -19,7 +19,6 @@ resource "random_string" "random" {
   special = false
   }
 
-
 resource "azurerm_key_vault" "main" {
   name                        = "kv-${var.application_name}-${var.environment_name}-${random_string.random.result}"
   location                    = var.primary_location
@@ -32,4 +31,17 @@ resource "azurerm_role_assignment" "terraform_user" {
   scope                = azurerm_key_vault.main.id
   role_definition_name = "Data Purger"
   principal_id         = data.azurerm_client_config.current.object_id
+}
+
+resource "azurerm_monitor_diagnostic_setting" "main" {
+  name               = "diag-${var.application_name}"
+  target_resource_id = azurerm_key_vault.main.id
+  log_analytics_workspace_id = azurerm_log_analytics_workspace.main.id
+  enabled_log {
+    category = "AuditEvent"
+  }
+
+  enabled_metric {
+    category = "AllMetrics"
+  }
 }
