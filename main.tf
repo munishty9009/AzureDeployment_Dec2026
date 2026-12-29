@@ -28,3 +28,8 @@ resource "azurerm_key_vault" "main" {
   tenant_id                   = data.azurerm_client_config.current.tenant_id
   sku_name = "standard"
 }
+resource "azurerm_role_assignment" "terraform_user" {
+  scope                = azurerm_key_vault.main.id
+  role_definition_name = "Data Purger"
+  principal_id         = data.azurerm_client_config.current.object_id
+}
