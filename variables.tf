@@ -1,6 +1,5 @@
-
 variable "application_name" {
-  type= string
+  type = string
 }
 variable "primary_location" {
   type = string
