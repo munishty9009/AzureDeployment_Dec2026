@@ -40,7 +40,9 @@ resource "azurerm_monitor_diagnostic_setting" "main" {
   enabled_log {
     category = "AuditEvent"
   }
-
+  enabled_log {
+    category = "AzurePolicyEvaluationDetails"
+  }
   enabled_metric {
     category = "AllMetrics"
   }
