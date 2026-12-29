@@ -14,7 +14,7 @@ resource "azurerm_log_analytics_workspace" "main" {
 data "azurerm_client_config" "current" {}
 
 resource "random_string" "random" {
-  length  = 8
+  length  = 2
   upper   = false
   special = false
   }
