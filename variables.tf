@@ -4,7 +4,7 @@ variable "application_name" {
 variable "primary_location" {
   type = string
 }
-variable "environment" {
+variable "environment_name" {
   type = string
 }
 
